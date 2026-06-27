@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Happy Birthday Sawera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="glow-bg"></div>
+
+<!-- ============ SCREEN 1 : LOCK ============ -->
+<section id="screen-lock" class="screen active">
+  <div class="card stagger">
+    <div class="portrait" id="lockPortrait" tabindex="0" role="button" aria-label="tap picture for hint" style="--d:0.05s">
+      <img src="assets/photos/1.jpg" alt="">
+    </div>
+    <h1 class="title" style="--d:0.12s">Locked</h1>
+    <p class="hint" id="lockHint" style="--d:0.18s">Hint &mdash; click on picture to know passkey!</p>
+
+    <div class="dots" id="lockDots" style="--d:0.24s">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    </div>
+
+    <div class="keypad" id="keypad" style="--d:0.3s">
+      <button class="key" data-key="1">1</button>
+      <button class="key" data-key="2">2</button>
+      <button class="key" data-key="3">3</button>
+      <button class="key" data-key="4">4</button>
+      <button class="key" data-key="5">5</button>
+      <button class="key" data-key="6">6</button>
+      <button class="key" data-key="7">7</button>
+      <button class="key" data-key="8">8</button>
+      <button class="key" data-key="9">9</button>
+      <button class="key key-ghost" data-key="back">⌫</button>
+      <button class="key" data-key="0">0</button>
+    </div>
+    <p class="error-msg" id="lockError">that's not it, try again&hellip;</p>
+  </div>
+</section>
+
+<!-- ============ SCREEN 1.5 : LOADING ============ -->
+<section id="screen-loading" class="screen">
+  <div class="loading-stage">
+    <div class="panda-sleep-wrap">
+      <div class="panda-zzz">Zz<span>Z</span><span>z</span>...</div>
+      <div class="panda-sleep">
+        <div class="panda-body">
+          <div class="panda-ear panda-ear-l"></div>
+          <div class="panda-ear panda-ear-r"></div>
+          <div class="panda-face">
+            <div class="panda-patch panda-patch-l"></div>
+            <div class="panda-patch panda-patch-r"></div>
+            <div class="panda-eye-closed panda-eye-l"></div>
+            <div class="panda-eye-closed panda-eye-r"></div>
+            <div class="panda-nose"></div>
+          </div>
+          <div class="panda-arm panda-arm-l"></div>
+          <div class="panda-arm panda-arm-r"></div>
+        </div>
+        <div class="panda-shadow"></div>
+      </div>
+    </div>
+    <p class="loading-text">Loading something special&hellip;</p>
+    <div class="loading-bar"><div class="loading-bar-fill" id="loadingBarFill"></div></div>
+  </div>
+</section>
+
+<!-- ============ SCREEN 2 : SPECIAL DAY / START ============ -->
+<section id="screen-start" class="screen">
+  <div class="start-stage stagger">
+    <h1 class="title-lg" style="--d:0.05s">It's Your Special Day <span class="accent-mark">✦</span></h1>
+    <div class="mascot-ring" style="--d:0.16s">
+      <div class="panda-sleep panda-sleep-sm">
+        <div class="panda-body">
+          <div class="panda-ear panda-ear-l"></div>
+          <div class="panda-ear panda-ear-r"></div>
+          <div class="panda-face">
+            <div class="panda-patch panda-patch-l"></div>
+            <div class="panda-patch panda-patch-r"></div>
+            <div class="panda-eye-closed panda-eye-l"></div>
+            <div class="panda-eye-closed panda-eye-r"></div>
+            <div class="panda-nose"></div>
+          </div>
+          <div class="panda-arm panda-arm-l"></div>
+          <div class="panda-arm panda-arm-r"></div>
+        </div>
+      </div>
+    </div>
+    <p class="subline" id="startLine" style="--d:0.26s">I made something special for you&hellip;</p>
+    <button class="btn-glow" id="startBtn" style="--d:0.36s">Start ‿</button>
+  </div>
+</section>
+
+<!-- ============ SCREEN 2.5 : HAPPY BIRTHDAY + AGE COUNTER ============ -->
+<section id="screen-age" class="screen">
+  <div class="age-stage stagger">
+    <div class="age-bear" style="--d:0.05s">🐻</div>
+    <h1 class="title-lg" style="--d:0.18s">Happy Birthday My Girl <span class="accent-mark">🎀</span></h1>
+    <p class="subline-sm" style="--d:0.3s">You have completed</p>
+    <div class="age-counters" style="--d:0.42s">
+      <div class="age-counter">
+        <span class="age-number" id="ageYears">0</span>
+        <span class="age-label">years</span>
+      </div>
+      <div class="age-counter">
+        <span class="age-number" id="ageMonths">0</span>
+        <span class="age-label">months</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCREEN 3 : MEMORIES ============ -->
+<section id="screen-memories" class="screen">
+  <div class="mem-stage stagger">
+    <h2 class="title-md" style="--d:0.05s">Special Memories</h2>
+    <p class="subline-sm" style="--d:0.12s">Swipe for more ✦</p>
+
+    <div class="mem-scatter-wrap" style="--d:0.2s">
+      <button class="mem-nav mem-nav-prev" id="memPrev" aria-label="previous">‹</button>
+      <div class="mem-track" id="memTrack"></div>
+      <button class="mem-nav mem-nav-next" id="memNext" aria-label="next">›</button>
+    </div>
+
+    <div class="mem-progress" style="--d:0.26s">
+      <span class="mem-count"><span id="memCurrent">1</span> / <span id="memTotal">31</span></span>
+      <div class="mem-progress-bar"><div class="mem-progress-fill" id="memProgressFill"></div></div>
+    </div>
+
+    <button class="btn-pill" id="toLetterBtn" style="--d:0.32s">✎ Special Message</button>
+  </div>
+</section>
+
+<!-- ============ SCREEN 3.5 : LETTER INTRO ============ -->
+<section id="screen-letter-intro" class="screen">
+  <div class="letter-intro-stage stagger">
+    <h2 class="title-md" style="--d:0.05s">A Letter, Just For You</h2>
+    <p class="subline-sm" style="--d:0.14s">Tap the heart to unseal your message&hellip;</p>
+    <div class="envelope-card" id="envelopeCard" style="--d:0.24s">
+      <div class="envelope-heart">♥</div>
+      <p class="envelope-tap">Tap to open</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCREEN 4 : THE LETTER ============ -->
+<section id="screen-letter" class="screen">
+  <div class="letter-stage">
+    <div class="letter-card letter-card-pop">
+      <div class="letter-top">
+        <p class="letter-title">Special Message <span class="accent-mark">✦</span></p>
+        <button class="letter-close" id="letterClose" aria-label="close">×</button>
+      </div>
+      <p class="letter-from">From my heart to yours</p>
+      <div class="letter-divider"></div>
+      <div class="letter-body" id="letterBody"></div>
+      <div class="letter-actions">
+        <button class="btn-outline" id="celebrateBtn">Celebrate ✦</button>
+        <button class="btn-ghost" id="restartFromLetterBtn">Restart ↺</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCREEN 5 : THE QUESTION ============ -->
+<section id="screen-question" class="screen stagger">
+  <p class="question-pre" style="--d:0.05s">one last question, chanda&hellip;</p>
+  <div class="question-card" id="questionCard" style="--d:0.18s">
+    <h3 class="question-text">Will you marry me?</h3>
+    <div class="question-btns">
+      <button class="q-btn q-yes" id="qYes">Yes</button>
+      <button class="q-btn q-no" id="qNo">No</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CELEBRATION OVERLAY ============ -->
+<div class="celebrate-overlay" id="celebrateOverlay">
+  <canvas id="confettiCanvas"></canvas>
+  <div class="celebrate-content">
+    <div class="celebrate-heart">💍</div>
+    <h2>I love you, Sawera.</h2>
+    <p>Always &amp; forever &mdash; In Sha Allah.</p>
+    <button class="btn-outline" id="restartBtn">Play it again ↺</button>
+  </div>
+</div>
+
+<!-- ============ MUSIC PLAYER ============ -->
+<div class="music-player" id="musicPlayer">
+  <button class="music-toggle" id="musicToggle" aria-label="play or pause music">
+    <span class="music-disc"></span>
+  </button>
+  <div class="music-info">
+    <p class="music-title">Ehsaas</p>
+    <p class="music-artist">Faheem Abdullah</p>
+  </div>
+  <div class="music-bars" id="musicBars"><span></span><span></span><span></span><span></span></div>
+</div>
+<audio id="bgAudio" loop preload="none">
+  <source src="assets/audio/ehsaas.mp3" type="audio/mpeg">
+</audio>
+
+<script src="script.js"></script>
+</body>
+</html>
